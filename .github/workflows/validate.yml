@@ -1,0 +1,38 @@
+name: Validate Community Plugins
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate registry.json, plugin manifests, and Python syntax
+        run: |
+          python - << 'EOF'
+          import json, os, py_compile
+
+          with open("registry.json", "r", encoding="utf-8") as f:
+              reg = json.load(f)
+          assert isinstance(reg.get("plugins"), list) and len(reg["plugins"]) > 0
+          py_compile.compile("sdk/jiexing_sdk.py", doraise=True)
+
+          for entry in reg["plugins"]:
+              pdir = entry["path"]
+              manifest_path = os.path.join(pdir, "plugin.json")
+              assert os.path.exists(manifest_path), f"Missing {manifest_path}"
+              with open(manifest_path, "r", encoding="utf-8") as mf:
+                  manifest = json.load(mf)
+              assert manifest["actionId"] == entry["actionId"]
+              entry_file = os.path.join(pdir, manifest["entry"])
+              assert os.path.exists(entry_file), f"Missing {entry_file}"
+              if entry_file.endswith(".py"):
+                  py_compile.compile(entry_file, doraise=True)
+          print(f"Validated {len(reg['plugins'])} community plugins successfully.")
+          EOF

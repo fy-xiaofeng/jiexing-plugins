@@ -1,0 +1,25 @@
+{
+  "actionId": "plugin.dingtalk.notify",
+  "runtime": "python",
+  "entry": "main.py",
+  "display": {
+    "name": "钉钉群机器人通知",
+    "category": "协同办公",
+    "description": "复用连接管理中的钉钉群机器人配置（支持加签密钥），发送文本或 Markdown 群通知。"
+  },
+  "config": {
+    "type": "object",
+    "required": ["text"],
+    "properties": {
+      "connectionId": { "type": "string", "title": "钉钉连接 ID（推荐）" },
+      "webhookUrl": { "type": "string", "title": "Webhook 地址（未选连接时必填）" },
+      "title": { "type": "string", "title": "Markdown 标题（留空发纯文本）" },
+      "text": { "type": "string", "title": "通知内容（支持 {{变量}}）" }
+    }
+  },
+  "ui": {
+    "icon": "Send",
+    "tone": "amber",
+    "extension": true
+  }
+}

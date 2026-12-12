@@ -1,0 +1,25 @@
+{
+  "actionId": "plugin.web.openAndExtract",
+  "runtime": "python",
+  "entry": "main.py",
+  "display": {
+    "name": "打开网页并采集文本",
+    "category": "网页采集",
+    "description": "组合调用基础动作 action.open + action.activate + action.getText，一步打开网页并采集文本。"
+  },
+  "config": {
+    "type": "object",
+    "required": ["url", "selector"],
+    "properties": {
+      "url": { "type": "string", "title": "网页地址" },
+      "selector": { "type": "string", "title": "目标元素 CSS 选择器" },
+      "waitMs": { "type": "integer", "title": "打开后等待（毫秒）", "default": 1500 },
+      "outputVariable": { "type": "string", "title": "保存到变量" }
+    }
+  },
+  "ui": {
+    "icon": "Globe2",
+    "tone": "blue",
+    "extension": true
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0",
+  "name": "界行官方社区扩展动作仓库",
+  "repository": "fy-xiaofeng/jiexing-plugins",
+  "plugins": [
+    {
+      "id": "web-open-and-extract",
+      "actionId": "plugin.web.openAndExtract",
+      "name": "打开网页并采集文本",
+      "category": "网页采集",
+      "runtime": "python",
+      "author": "界行官方",
+      "version": "1.0.0",
+      "description": "组合调用基础动作 action.open + action.activate + action.getText，一步打开网页并采集指定 CSS 选择器文本。",
+      "path": "plugins/web-open-and-extract",
+      "files": ["plugin.json", "main.py", "sdk/jiexing_sdk.py"]
+    },
+    {
+      "id": "web-form-login",
+      "actionId": "plugin.web.formLogin",
+      "name": "网页账号密码登录",
+      "category": "网页自动化",
+      "runtime": "python",
+      "author": "界行官方",
+      "version": "1.0.0",
+      "description": "组合调用基础动作 action.open + action.input + action.click，一步完成标准网页表单登录。",
+      "path": "plugins/web-form-login",
+      "files": ["plugin.json", "main.py", "sdk/jiexing_sdk.py"]
+    },
+    {
+      "id": "dingtalk-notify",
+      "actionId": "plugin.dingtalk.notify",
+      "name": "钉钉群机器人通知",
+      "category": "协同办公",
+      "runtime": "python",
+      "author": "界行官方",
+      "version": "1.0.0",
+      "description": "复用界行「连接管理」中的钉钉群机器人连接（自动 HMAC-SHA256 加签），发送文本或 Markdown 通知。",
+      "path": "plugins/dingtalk-notify",
+      "files": ["plugin.json", "main.py", "sdk/jiexing_sdk.py"]
+    }
+  ]
+}

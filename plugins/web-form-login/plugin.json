@@ -1,0 +1,27 @@
+{
+  "actionId": "plugin.web.formLogin",
+  "runtime": "python",
+  "entry": "main.py",
+  "display": {
+    "name": "网页账号密码登录",
+    "category": "网页自动化",
+    "description": "组合调用基础动作 action.open + action.input + action.click，一步完成标准网页表单登录。"
+  },
+  "config": {
+    "type": "object",
+    "required": ["url", "usernameSelector", "passwordSelector", "submitSelector", "username", "password"],
+    "properties": {
+      "url": { "type": "string", "title": "登录页地址" },
+      "usernameSelector": { "type": "string", "title": "账号框 CSS 选择器" },
+      "passwordSelector": { "type": "string", "title": "密码框 CSS 选择器" },
+      "submitSelector": { "type": "string", "title": "登录按钮 CSS 选择器" },
+      "username": { "type": "string", "title": "登录账号" },
+      "password": { "type": "string", "title": "登录密码（支持 {{secrets.xxx}}）" }
+    }
+  },
+  "ui": {
+    "icon": "KeyRound",
+    "tone": "green",
+    "extension": true
+  }
+}
