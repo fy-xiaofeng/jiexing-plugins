@@ -1,0 +1,32 @@
+{
+  "actionId": "plugin.security.totp",
+  "version": "1.0.0",
+  "author": "fy-xiaofeng",
+  "runtime": "python",
+  "entry": "run.py",
+  "display": {
+    "name": "2FA 动态验证码（TOTP）",
+    "category": "社区插件",
+    "description": "按 Base32 密钥或 otpauth:// 链接生成当前 6/8 位动态验证码，可直接填入登录表单。"
+  },
+  "config": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "connectionId": { "type": "string", "title": "连接 ID（密钥存在连接管理的 secret 字段时填这里）" },
+      "secret": { "type": "string", "title": "Base32 密钥或 otpauth:// 链接" },
+      "digits": { "type": "integer", "title": "验证码位数", "enum": [6, 8], "default": 6 },
+      "period": { "type": "integer", "title": "时间窗口（秒）", "default": 30 },
+      "algorithm": { "type": "string", "title": "哈希算法", "enum": ["SHA1", "SHA256", "SHA512"], "default": "SHA1" },
+      "minValidSeconds": { "type": "integer", "title": "最少剩余有效秒数（不足则等到下一个周期，填 0 关闭）", "default": 5 },
+      "waitMaxSeconds": { "type": "integer", "title": "单次最多等待秒数（避免插件超时）", "default": 20 },
+      "outputVariable": { "type": "string", "title": "保存到变量" }
+    }
+  },
+  "ui": {
+    "icon": "Clock3",
+    "tone": "blue",
+    "group": "common",
+    "fields": ["connectionId", "secret", "digits", "period", "algorithm", "minValidSeconds", "waitMaxSeconds", "outputVariable"]
+  }
+}
