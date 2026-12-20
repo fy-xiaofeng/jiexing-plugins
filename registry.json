@@ -13,7 +13,11 @@
       "version": "1.0.0",
       "description": "组合调用基础动作 action.open + action.activate + action.getText，一步打开网页并采集指定 CSS 选择器文本。",
       "path": "plugins/web-open-and-extract",
-      "files": ["plugin.json", "main.py", "sdk/jiexing_sdk.py"]
+      "files": [
+        "plugin.json",
+        "main.py",
+        "sdk/jiexing_sdk.py"
+      ]
     },
     {
       "id": "web-form-login",
@@ -25,7 +29,11 @@
       "version": "1.0.0",
       "description": "组合调用基础动作 action.open + action.input + action.click，一步完成标准网页表单登录。",
       "path": "plugins/web-form-login",
-      "files": ["plugin.json", "main.py", "sdk/jiexing_sdk.py"]
+      "files": [
+        "plugin.json",
+        "main.py",
+        "sdk/jiexing_sdk.py"
+      ]
     },
     {
       "id": "dingtalk-notify",
@@ -37,7 +45,26 @@
       "version": "1.0.0",
       "description": "复用界行「连接管理」中的钉钉群机器人连接（自动 HMAC-SHA256 加签），发送文本或 Markdown 通知。",
       "path": "plugins/dingtalk-notify",
-      "files": ["plugin.json", "main.py", "sdk/jiexing_sdk.py"]
+      "files": [
+        "plugin.json",
+        "main.py",
+        "sdk/jiexing_sdk.py"
+      ]
+    },
+    {
+      "id": "totp-2fa",
+      "actionId": "plugin.security.totp",
+      "name": "2FA 动态验证码（TOTP）",
+      "category": "安全认证",
+      "runtime": "python",
+      "author": "fy-xiaofeng",
+      "version": "1.0.0",
+      "description": "按 Base32 密钥或 otpauth:// 链接生成当前 6/8 位 TOTP 动态验证码，支持 SHA1/SHA256/SHA512，可等待新周期避免临期失效，结果可写入变量供后续输入表单使用。",
+      "path": "plugins/totp-2fa",
+      "files": [
+        "plugin.json",
+        "run.py"
+      ]
     }
   ]
 }
